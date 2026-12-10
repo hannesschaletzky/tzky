@@ -76,6 +76,9 @@
   }
   @keyframes blinken { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  footer { padding: 10px 22px; border-top: 1px solid var(--rand); font-size: 12px; text-align: right; }
+  footer a { color: var(--leise); text-decoration: none; }
+  footer a:hover, footer a:focus-visible { color: var(--text); text-decoration: underline; outline: none; }
   @media (max-width: 560px) {
     li { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
   }
@@ -100,6 +103,7 @@
 
     <div><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></div>
   </div>
+  <footer><a href="https://hschaletzky.com/impressum">impressum</a></footer>
 </main>
 </body>
 </html>
