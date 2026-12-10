@@ -1,0 +1,97 @@
+/* Gemeinsamer Stil für alle Seiten von tzky.dev: hell, schlicht, ein Akzent. Keine externen Schriften. */
+:root {
+  --papier: #f4f3ef;
+  --tinte: #111111;
+  --leise: #6b6a66;
+  --linie: #d9d7d0;
+  --akzent: #ff4d00;
+  --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font: 17px/1.55 var(--sans);
+}
+::selection { background: var(--akzent); color: #fff; }
+
+.seite {
+  max-width: 760px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 24px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* kleine Beschriftungen in Mono: der technische Teil */
+.label {
+  font: 12px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--leise);
+}
+.kopf { display: flex; justify-content: space-between; gap: 16px; }
+.kopf a { color: inherit; text-decoration: none; }
+
+/* Wortmarke: groß, eng, ein orangefarbenes Quadrat als Zeichen */
+.marke {
+  margin: 18vh 0 0;
+  font-weight: 800;
+  font-size: clamp(88px, 22vw, 196px);
+  line-height: 0.82;
+  padding-bottom: 0.2em; /* Platz für die Unterlänge des y */
+  letter-spacing: -0.045em;
+}
+.marke .quadrat {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.05em;
+  background: var(--akzent);
+}
+.unterzeile { margin: 12px 0 0; max-width: 34ch; color: var(--leise); }
+.unterzeile a { color: var(--tinte); text-decoration-color: var(--akzent); text-underline-offset: 3px; }
+
+/* Projekte als nummerierte Liste mit feinen Linien */
+.projekte { list-style: none; margin: 64px 0 0; padding: 0; border-top: 1px solid var(--tinte); }
+.projekte a {
+  display: grid;
+  grid-template-columns: 3ch 11rem 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linie);
+  color: inherit;
+  text-decoration: none;
+}
+.projekte .nr, .projekte .pfeil { font: 13px var(--mono); color: var(--leise); }
+.projekte .name { font-weight: 650; }
+.projekte .text { color: var(--leise); }
+.projekte a:hover .name, .projekte a:focus-visible .name { color: var(--akzent); }
+.projekte a:hover .pfeil, .projekte a:focus-visible .pfeil { color: var(--akzent); transform: translate(2px, -2px); }
+.projekte .pfeil { transition: transform 0.15s ease; }
+.projekte a:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+
+.fuss { margin-top: auto; padding-top: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.fuss a { color: var(--leise); text-decoration: none; }
+.fuss a:hover, .fuss a:focus-visible { color: var(--tinte); text-decoration: underline; }
+.fuss nav { display: flex; gap: 18px; }
+
+/* Textseiten (Datenschutz) */
+.text-seite h1 { margin: 56px 0 8px; font-size: clamp(36px, 7vw, 56px); line-height: 1; letter-spacing: -0.04em; }
+.text-seite h2 { margin: 40px 0 8px; font-size: 19px; letter-spacing: -0.01em; }
+.text-seite p, .text-seite li { max-width: 64ch; }
+.text-seite a { color: inherit; text-decoration-color: var(--akzent); text-underline-offset: 3px; }
+.text-seite ul { padding-left: 20px; }
+
+@media (max-width: 600px) {
+  .marke { margin-top: 12vh; }
+  .projekte a { grid-template-columns: 3ch 1fr auto; row-gap: 2px; }
+  .projekte .text { grid-column: 2 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .projekte .pfeil { transition: none; } }
