@@ -20,3 +20,12 @@ Ein neues Projekt kommt als Paar aus `<dt>` (Name mit Link) und `<dd>` (ein Satz
 `site/index.html`. beach (beach.tzky.dev) ist verlinkt, bleibt aber `noindex`, bis die Einwilligungen für
 Fotos und Namen geklärt sind. Dafür darf die robots.txt dort die Seite nicht sperren, sonst sieht Google das
 `noindex` nicht.
+
+Vorschaubild beim Teilen (`site/og.png`, 1200 × 630) und `site/apple-touch-icon.png` (180 × 180) entstehen aus den
+Vorlagen in `vorschau/`. Nach einer Änderung neu erzeugen:
+
+```sh
+C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+"$C" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$PWD/site/og.png" "file://$PWD/vorschau/og.html"
+"$C" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=180,180 --screenshot="$PWD/site/apple-touch-icon.png" "file://$PWD/vorschau/icon.html"
+```
