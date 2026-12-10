@@ -26,6 +26,11 @@ body {
   color: var(--leise);
 }
 
+/* Externe Links: Pfeil fürs Auge, versteckter Hinweis für Screenreader */
+.extern { margin-left: 0.15em; font-size: 0.8em; color: var(--leise); }
+a:hover .extern, a:focus-visible .extern { color: var(--akzent); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
 /* Gerüst aller Seiten: Wortmarke hochkant am linken Rand (Link zur Startseite), Inhalt rechts daneben */
 .start { display: grid; grid-template-columns: auto 1fr; min-height: 100vh; }
 .rand {
