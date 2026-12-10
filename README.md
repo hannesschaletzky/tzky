@@ -17,5 +17,6 @@ Aufbau: Auf allen Seiten steht „tzky“ hochkant am linken Rand und ist der Li
 steht rechts daneben. Der gemeinsame Stil liegt in `site/stil.css`.
 
 Ein neues Projekt kommt als Paar aus `<dt>` (Name mit Link) und `<dd>` (ein Satz) in die Liste `.liste` in
-`site/index.html`. Projekte mit `noindex`
-(z. B. beach-bilanz, bis Einwilligungen für Fotos und Namen geklärt sind) hier nicht verlinken.
+`site/index.html`. beach (beach.tzky.dev) ist verlinkt, bleibt aber `noindex`, bis die Einwilligungen für
+Fotos und Namen geklärt sind. Dafür darf die robots.txt dort die Seite nicht sperren, sonst sieht Google das
+`noindex` nicht.
