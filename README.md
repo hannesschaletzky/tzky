@@ -13,5 +13,9 @@ Lokal ansehen:
 docker build -t tzky . && docker run --rm -p 8080:80 tzky
 ```
 
-Ein neues Projekt kommt als Zeile in die Liste in `site/index.html`. Projekte mit `noindex`
+Aufbau: Auf allen Seiten steht „tzky“ hochkant am linken Rand und ist der Link zur Startseite, der Inhalt
+steht rechts daneben. Der gemeinsame Stil liegt in `site/stil.css`.
+
+Ein neues Projekt kommt als Paar aus `<dt>` (Name mit Link) und `<dd>` (ein Satz) in die Liste `.liste` in
+`site/index.html`. Projekte mit `noindex`
 (z. B. beach-bilanz, bis Einwilligungen für Fotos und Namen geklärt sind) hier nicht verlinken.
